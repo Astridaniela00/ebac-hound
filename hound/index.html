@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hound Express | Tracking Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <img src="img/logo-Hound_Express-bg-white.png" alt="Hound Express Logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#registro">Registro</a></li>
+                    <li><a href="#estado">Estado General</a></li>
+                    <li><a href="#lista">Lista de Guías</a></li>
+                    <li><a href="#buscar">Buscar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero-banner">
+            <div class="banner-overlay">
+                <h2>Hound Express</h2>
+                <p>Velocidad y precisión en cada kilómetro.</p>
+            </div>
+        </section>
+
+        <section id="registro" class="container section-spacing">
+            <h2 class="title-accent">Registro de Guías</h2>
+            <form id="form-guia" class="form-container" novalidate>
+                <div class="grid-form">
+                    <div class="input-group">
+                        <label for="numero">Número de guía</label>
+                        <input type="text" id="numero" name="numero" placeholder="HEX-123456">
+                        <span class="error-msg" data-error="numero"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="origen">Origen</label>
+                        <input type="text" id="origen" name="origen" placeholder="Ciudad de origen">
+                        <span class="error-msg" data-error="origen"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="destino">Destino</label>
+                        <input type="text" id="destino" name="destino" placeholder="Ciudad de destino">
+                        <span class="error-msg" data-error="destino"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="destinatario">Destinatario</label>
+                        <input type="text" id="destinatario" name="destinatario" placeholder="Nombre del cliente">
+                        <span class="error-msg" data-error="destinatario"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="fecha">Fecha de creación</label>
+                        <input type="date" id="fecha" name="fecha">
+                        <span class="error-msg" data-error="fecha"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="estado">Estado inicial</label>
+                        <select id="estado" name="estado">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="transito">En tránsito</option>
+                            <option value="entregado">Entregado</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-main">Registrar</button>
+                <p id="form-feedback" class="form-feedback" role="status"></p>
+            </form>
+        </section>
+
+        <section id="estado" class="container section-spacing">
+            <h2 class="title-accent">Panel de Estado General</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Guías Activas</h3>
+                    <p id="stat-activas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>En Tránsito</h3>
+                    <p id="stat-transito">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Entregadas</h3>
+                    <p id="stat-entregadas">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="buscar" class="container section-spacing">
+            <h2 class="title-accent">Buscar Guía</h2>
+            <div class="form-container">
+                <div class="search-row">
+                    <input type="text" id="input-buscar" placeholder="Ingresa el número de guía (ej: HEX-123456)">
+                    <button id="btn-buscar" class="btn-main">Buscar</button>
+                    <button id="btn-limpiar-buscar" class="btn-main outline">Mostrar todas</button>
+                </div>
+                <p id="buscar-feedback" class="form-feedback" role="status"></p>
+            </div>
+        </section>
+
+        <section id="lista" class="container section-spacing">
+            <h2 class="title-accent">Lista de Guías</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N° Guía</th>
+                            <th>Estado Actual</th>
+                            <th>Origen</th>
+                            <th>Destino</th>
+                            <th>Destinatario</th>
+                            <th>Última Actualización</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-guias">
+                        <tr class="empty-row"><td colspan="7">No hay guías registradas todavía.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+
+    <div id="modal-historial" class="modal-backdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h3 id="modal-title">Historial de la guía</h3>
+                <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul id="historial-lista"></ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-flex">
+            <div class="footer-copy">
+                <p>&copy; 2026 Hound Express Logistics. Todos los derechos reservados.</p>
+            </div>
+            <nav class="footer-nav">
+                <a href="#">Privacidad</a>
+                <a href="#">Contacto</a>
+                <a href="#">Redes Sociales</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
